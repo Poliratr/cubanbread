@@ -1,0 +1,5 @@
+# Source files always check out with CRLF line endings on every OS.
+# The compiler records a checksum of each source file, so this keeps the built DLL byte-identical
+# to the released one no matter where you clone and build.
+*.cs      text eol=crlf
+*.csproj  text eol=crlf
