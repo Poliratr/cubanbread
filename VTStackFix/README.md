@@ -2,8 +2,8 @@
 
 Fixes buildings and props that load with **missing or broken textures** when you run a lot of asset mods.
 
-- Paradox Mods page: _link added when the mod is published_
-- Feedback / bug reports: _forum thread link added when the mod is published_ (or open an issue here)
+- Paradox Mods page: https://mods.paradoxplaza.com/mods/170468/Windows
+- Feedback / bug reports: https://forum.paradoxplaza.com/forum/threads/code-mod-vt-stack-fix-fixes-failed-to-load-vt-surface-asset.1952875/ (or open an issue here)
 
 This folder is the complete source code of the mod, so anyone can read exactly what it does before installing it.
 
