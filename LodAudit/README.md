@@ -1,0 +1,101 @@
+# LOD Audit (Cities: Skylines II code mod)
+
+Lists the **triangle count of every LOD** for every asset mod you are subscribed to, in one sortable panel inside the game, with the mod ID next to it.
+
+- Feedback / bug reports: open an issue here
+
+This folder is the complete source code of the mod, so anyone can read exactly what it does before installing it.
+
+---
+
+## What it shows
+
+Open it from **Options > LOD Audit > Open LOD Audit**, or with the small **LOD** button at the top left in a city. The first time you open it, it scans your mods (about 15 seconds for 1,500 mods).
+
+Two views:
+
+- **All assets**: one row per building, prop, tree or vehicle.
+- **By mod**: one row per mod.
+
+| Column | Meaning |
+|---|---|
+| LOD0, LOD1, LOD2, LOD3 | triangles at each distance; LOD0 is the closest |
+| Last LOD | triangles of the model used farthest away |
+| Sub Objects | props, trees and other objects placed on the asset |
+| Effects | lights, sounds, smoke |
+| Textures | unpacked size of all textures in the whole mod |
+| Mod, Mod ID | which mod it comes from, with Copy and Open buttons |
+
+Click a column title to sort. You can search, show only flagged assets, or show only mods that are switched on.
+
+## What the flags mean
+
+| Flag | When |
+|---|---|
+| NO LODS | the asset has a single model for every distance, and it is over 1,024 triangles |
+| LAST LOD | the farthest model is over 1,024 triangles |
+| LOD0 | the closest model is over 118,967 triangles |
+| SUB OBJECTS | more than 278 objects placed on it |
+| EFFECTS | more than 82 effects |
+
+**These limits are mine, not an official Paradox or Colossal Order rule.** I measured the 4,438 buildings in the eight official region packs and took the value that 99 % of them stay under. A flag means "heavier than almost every official building". It does not mean the asset is broken or badly made: a very large building can have a good reason to be over a limit.
+
+## How accurate is it?
+
+I checked it against my own assets, where I have the original models. For all 1,790 of them (buildings, props and lights) the numbers in the panel are the same as the triangle totals stored in the geometry files the game draws.
+
+Good to know:
+
+- The counts cover the asset's **own** models. If it also uses base-game models, those triangles are not in the mod's files and are not added.
+- When an asset has models that replace each other (for example left-hand and right-hand traffic), the heaviest one is counted.
+- Props placed on a building are counted as Sub Objects. Their triangles are not added to the building.
+
+## Is it safe?
+
+- **It only reads.** It opens the mod files on your PC to read the numbers. It never changes, moves or deletes them.
+- **It does not touch your saves.** Nothing is written into a save. You can remove the mod any time.
+- **No simulation or gameplay changes**, and no game code is patched.
+- **It sends nothing.** The only online part is the **Open** button, which shows that mod's Paradox Mods page when you click it.
+- The only thing it writes is its own log file, `Logs/LodAudit.log`.
+
+---
+
+## What's in the download
+
+| File | What it is | SHA256 |
+|---|---|---|
+| `LodAudit.dll` | the scanner and the panel's data, built from `src/` | `71c2aff6cd7bfc69eb88c2f21328d24de7b4e0779ec8c5765d6fb41cfbcd4904` |
+| `LodAudit.mjs` | the panel you see, plain readable JavaScript, same file as `src/LodAudit.mjs` | `686e68e52b4c9456ec7bb60cc00d00fa3040f42acc2fca801cb5aac7ef7b7ecb` |
+
+## Check it yourself
+
+1. **Read the code.** It is all in [`src/`](src/):
+   - `Scanner.cs` finds the mod files and adds up the numbers
+   - `PrefabReader.cs` reads one asset file
+   - `PlaysetTracker.cs` knows which mods are subscribed and switched on
+   - `ListView.cs` sorts, searches and flags
+   - `Mod.cs` and `OptionsPage.cs` connect it to the game
+   - `LodAudit.mjs` draws the panel
+2. **Compare the hash of your download.** In PowerShell:
+   ```powershell
+   Get-FileHash "$env:USERPROFILE\AppData\LocalLow\Colossal Order\Cities Skylines II\.cache\Mods\pdx_mods\<mod id>_<version>\LodAudit.*"
+   ```
+   It should match the SHA256 above.
+3. **Build it yourself.** With the game installed and the [.NET SDK](https://dotnet.microsoft.com/download) (8.x), run this in `LodAudit/src`:
+   ```
+   dotnet build -c Release
+   ```
+   The result lands in `LodAudit/bin/`. The build is deterministic: with .NET SDK 8.0.428 and game 1.7.0f1 it gives the exact SHA256 above. If your game is not in the default Steam folder, add `-p:GameDir="<your Cities Skylines II folder>"`.
+4. **Or decompile the DLL** with [ILSpy](https://github.com/icsharpcode/ILSpy) or dnSpy and compare it with `src/`.
+
+## How it works (technical)
+
+Every subscribed mod sits in `.cache/Mods/pdx_mods/<mod id>_<version>`, mostly as `.cok` packages, which are zip files. For each `.Prefab` in there, the mod reads `m_IndexCount` of the render meshes (three indices are one triangle), follows the links to the LOD meshes, and counts the entries in the sub object and effect lists. Prefabs come in two formats, text and Odin binary; both are read directly, without loading any asset into the game.
+
+---
+
+## License
+
+Released under the MIT license (see [LICENSE](LICENSE)).
+
+**AI disclosure:** this mod was created with assistance from AI (Claude by Anthropic).
