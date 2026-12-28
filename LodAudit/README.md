@@ -2,7 +2,8 @@
 
 Lists the **triangle count of every LOD** for every asset mod you are subscribed to, in one sortable panel inside the game, with the mod ID next to it.
 
-- Feedback / bug reports: open an issue here
+- Paradox Mods page: https://mods.paradoxplaza.com/mods/174691/Windows
+- Feedback / bug reports: https://forum.paradoxplaza.com/forum/threads/code-mod-lod-audit-triangle-counts-per-lod-for-all-your-asset-mods.1957574/ (or open an issue here)
 
 This folder is the complete source code of the mod, so anyone can read exactly what it does before installing it.
 
