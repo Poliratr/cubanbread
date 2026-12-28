@@ -117,7 +117,7 @@ function columns(view, copied, copy, showAssets) {
     { title: "Type", sort: "kind", textual: true, width: 90, dim: true, render: (r) => r.kind },
     { title: "Mod", sort: "mod", textual: true, width: 200, dim: true, render: (r) => r.mod + (r.on ? "" : "  (off)") },
     id, ...lods, far, ...extra,
-    { title: "Problem", sort: "problem", textual: true, width: 249, render: (r) => h("div", { style: { color: COLORS[r.flags[0]] || COLORS.dim } }, r.flags.join(" + ") || r.note || "") },
+    { title: "Flagged", sort: "problem", textual: true, width: 249, render: (r) => h("div", { style: { color: COLORS[r.flags[0]] || COLORS.dim } }, r.flags.join(" + ") || r.note || "") },
   ];
 }
 
@@ -170,7 +170,7 @@ function AuditPanel() {
     h(SearchBox, { value: query.search, onChange: (search) => setQuery({ search, page: 0 }) }),
     h(Btn, { label: "Clear", onClick: () => setQuery({ search: "", page: 0 }), disabled: !query.search }),
     h("div", { style: { width: "16rem", flexShrink: 0 } }),
-    h(Btn, { label: "Only problems", on: query.flagged, onClick: () => setQuery({ flagged: !query.flagged, page: 0 }) }),
+    h(Btn, { label: "Only flagged", on: query.flagged, onClick: () => setQuery({ flagged: !query.flagged, page: 0 }) }),
     h(Btn, { label: "Only switched-on mods", on: query.active, onClick: () => setQuery({ active: !query.active, page: 0 }) })),
   ready
     ? h(Table, { page, query, setQuery, showAssets })

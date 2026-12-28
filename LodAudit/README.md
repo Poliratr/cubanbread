@@ -8,9 +8,18 @@ This folder is the complete source code of the mod, so anyone can read exactly w
 
 ---
 
-## What it shows
+## Quick use guide
 
-Open it from **Options > LOD Audit > Open LOD Audit**, or with the small **LOD** button at the top left in a city. The first time you open it, it scans your mods (about 15 seconds for 1,500 mods).
+1. Subscribe, then start or restart the game.
+2. Go to **Options > LOD Audit** and press **Open LOD Audit**. In a city you can also press the small **LOD** button at the top left.
+3. The first time, wait about 15 seconds while it reads your mods.
+4. Pick **All assets** (one row per asset) or **By mod** (one row per mod).
+5. Click a column title to sort. Start with **LOD0** (up close) or **Last LOD** (far away) to see the heaviest first.
+6. Press **Only flagged** to see just the assets over a limit, or type in the search box to find an asset, mod, author or ID.
+7. Press **Open** to see the mod's store page, or **Copy** to copy its ID.
+8. Unsubscribed from something? It drops off the list by itself. Subscribed to something new? Press **Rescan**.
+
+## What it shows
 
 Two views:
 
@@ -65,7 +74,7 @@ Good to know:
 | File | What it is | SHA256 |
 |---|---|---|
 | `LodAudit.dll` | the scanner and the panel's data, built from `src/` | `71c2aff6cd7bfc69eb88c2f21328d24de7b4e0779ec8c5765d6fb41cfbcd4904` |
-| `LodAudit.mjs` | the panel you see, plain readable JavaScript, same file as `src/LodAudit.mjs` | `686e68e52b4c9456ec7bb60cc00d00fa3040f42acc2fca801cb5aac7ef7b7ecb` |
+| `LodAudit.mjs` | the panel you see, plain readable JavaScript, same file as `src/LodAudit.mjs` | `94a7fbbe4852eb0d9d352deb70f5c402ee6ca32622f103c0e74e2d2b5f1735ca` |
 
 ## Check it yourself
 
