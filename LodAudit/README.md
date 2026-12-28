@@ -34,7 +34,7 @@ Click a column title to sort. You can search, show only flagged assets, or show 
 |---|---|
 | NO LODS | the asset has a single model for every distance, and it is over 1,024 triangles |
 | LAST LOD | the farthest model is over 1,024 triangles |
-| LOD0 | the closest model is over 118,967 triangles |
+| LOD0 | the closest model is over 118,967 triangles (shown when neither of the two flags above applies) |
 | SUB OBJECTS | more than 278 objects placed on it |
 | EFFECTS | more than 82 effects |
 
