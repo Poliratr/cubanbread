@@ -3,7 +3,7 @@
  *
  * Id: LodAudit
  * Author: Cubanbread
- * Version: 1.0.0
+ * Version: 1.0.1
  * Dependencies:
  */
 const React = window.React;
@@ -189,15 +189,10 @@ function AuditPanel() {
         `over ${number(status.partsLimit)}`, `over ${number(status.effectsLimit)} (lights, sounds, VFX)`][i])))) : null);
 }
 
-function OpenButton() {
-  return h(Btn, { label: "LOD", onClick: () => trigger(GROUP, "toggle") });
-}
-
 const register = (registry) => {
   const inputs = registry.registry && registry.registry.get && registry.registry.get("game-ui/common/input/text/text-input.tsx");
   TextInput = (inputs && inputs.TextInput) || null;
   registry.append("Menu", AuditPanel);
-  registry.append("GameTopLeft", OpenButton);
   registry.append("Game", AuditPanel);
 };
 
